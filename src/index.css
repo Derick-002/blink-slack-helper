@@ -54,14 +54,21 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .year-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #220282);
+  background: linear-gradient(180deg, #6b4bff, #220282);
   border-radius: 9999px;
   border: 2px solid #f4f3ff;
 }
 
 .year-scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #150052);
+  background: linear-gradient(180deg, #3c17b5, #150052);
 }
+
+/* Firefox support */
+.year-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #6b4bff #f4f3ff; /* thumb | track */
+}
+
 
 /* Notification scrollbar styling - hidden scrollbar */
 .notification-scroll::-webkit-scrollbar {

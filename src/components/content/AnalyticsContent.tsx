@@ -3,11 +3,11 @@ import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from 'recharts';
-import {
-  FiTrendingUp, FiUsers, FiMessageSquare, FiFileText,
-  FiActivity, FiBarChart, FiPieChart, FiCalendar
+import { 
+  FiMessageSquare, FiFileText, FiBarChart, FiPieChart, FiCalendar
 } from 'react-icons/fi';
-import { getAnalyticsData } from '../../__mock__/charts';
+import { analyticsCardsData, getAnalyticsData } from '../../__mock__/charts';
+import { AnalyticsCards } from "../../cards/AnalyticsCards";
 
 export function AnalyticsContent() {
   const analyticsData = getAnalyticsData();
@@ -21,6 +21,13 @@ export function AnalyticsContent() {
     danger: '#ef4444',
     gray: '#6b7280'
   };
+
+  const images = [
+    "icons/books.png",
+    "icons/channels.png",
+    "icons/document.png",
+    "icons/document.png",
+  ]
 
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
@@ -44,71 +51,9 @@ export function AnalyticsContent() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 mt-10">
-        <div className="bg-white p-6 rounded-xl shadow-sm border-2 border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-600">Total Users</p>
-              <p className="text-3xl font-bold text-gray-900">{analyticsData.summary.totalUsers}</p>
-            </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-              <FiUsers className="w-6 h-6 text-[#220282]" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <FiTrendingUp className="w-4 h-4 text-green-500 mr-1" />
-            <span className="text-green-600 font-medium">+{analyticsData.summary.growthRate}%</span>
-            <span className="text-gray-500 ml-1">from last month</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-600">Total Messages</p>
-              <p className="text-3xl font-bold text-gray-900">{analyticsData.summary.totalMessages.toLocaleString()}</p>
-            </div>
-            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-              <FiMessageSquare className="w-6 h-6 text-green-600" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <FiTrendingUp className="w-4 h-4 text-green-500 mr-1" />
-            <span className="text-green-600 font-medium">+8%</span>
-            <span className="text-gray-500 ml-1">from last week</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-600">Files Shared</p>
-              <p className="text-3xl font-bold text-gray-900">{analyticsData.summary.totalFiles}</p>
-            </div>
-            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-              <FiFileText className="w-6 h-6 text-[#220282]" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <FiTrendingUp className="w-4 h-4 text-green-500 mr-1" />
-            <span className="text-green-600 font-medium">+23%</span>
-            <span className="text-gray-500 ml-1">from last month</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-gray-600">Active Users</p>
-              <p className="text-3xl font-bold text-gray-900">{analyticsData.summary.activeUsers}</p>
-            </div>
-            <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-              <FiActivity className="w-6 h-6 text-orange-600" />
-            </div>
-          </div>
-          <div className="mt-4 flex items-center text-sm">
-            <span className="text-gray-500">{Math.round((analyticsData.summary.activeUsers / analyticsData.summary.totalUsers) * 100)}% of total users</span>
-          </div>
-        </div>
+        {analyticsCardsData.map((item, ndx) => (
+          <AnalyticsCards key={ndx} {...item} image={images[ndx]} />
+        ))}
       </div>
 
       {/* Charts Grid */}

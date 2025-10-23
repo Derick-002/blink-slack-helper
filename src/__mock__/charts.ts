@@ -147,3 +147,26 @@ export const getAnalyticsData = () => ({
   summary: summaryStats,
   highlights: recentHighlights,
 });
+
+export const analyticsCardsData = [
+  {
+    title: "Total Users",
+    number: 320,
+    comment: "12% increase"
+  },
+  {
+    title: "Uploaded files",
+    number: 124,
+    comment: "12% increase"
+  },
+  {
+    title: "Active channels",
+    number: 12,
+    comment: "12% increase"
+  },
+  {
+    title: "Total messages",
+    number: 4876,
+    comment: "12% increase"
+  }
+];

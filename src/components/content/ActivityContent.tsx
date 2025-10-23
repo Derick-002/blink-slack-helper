@@ -40,7 +40,7 @@ export function ActivityContent() {
       </div>
 
       {/* Centered Timeline */}
-      <div className="relative flex flex-col items-center bg-white rounded-xl shadow-md border p-6 max-h-[600px] overflow-y-auto">
+      <div className="relative flex flex-col items-center bg-white rounded-xl shadow-md border p-6 max-h-[600px] overflow-y-auto year-scroll">
         {/* Vertical line that scrolls with content */}
         <div className="absolute left-1/2 top-0 w-0.5 bg-gradient-to-b from-[#220282]/20 via-[#220282]/40 to-[#220282]/20 transform -translate-x-1/2" style={{ height: `${activityData.length * 130}px` }}></div>
 
@@ -67,7 +67,6 @@ export function ActivityContent() {
                   <div className="text-gray-600 text-sm mt-1">{activity.description}</div>
                 </div>
               </div>
-
             </div>
           </div>
         ))}
