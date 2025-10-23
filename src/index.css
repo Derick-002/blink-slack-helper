@@ -2,10 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Optional: your existing scrollbar-none */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
 .scrollbar-none {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;    /* Firefox */
+}
+
+/* 👇 GLOBAL SCROLLBAR STYLE */
+html {
+  scrollbar-width: thin; /* for Firefox */
+  scrollbar-color: #3c17b5 #150052; /* thumb | track */
+}
+
+/* Chrome, Edge, Safari */
+html::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #150052; /* darker shade */
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3c17b5, #220282);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #220282, #150052);
+}
+
+
+.year-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Hide the top/bottom arrow buttons */
+.year-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+
+.year-scroll::-webkit-scrollbar-track {
+  background: #f4f3ff; /* light lavender background */
+  border-radius: 9999px;
+}
+
+.year-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #220282);
+  border-radius: 9999px;
+  border: 2px solid #f4f3ff;
+}
+
+.year-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #150052);
+}
+
+/* Firefox support */
+.year-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #6b4bff #f4f3ff; /* thumb | track */
 }

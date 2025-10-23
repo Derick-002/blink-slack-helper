@@ -2,6 +2,7 @@ export interface Channel {
   name: string;
   status: 'Public' | 'Private' | 'Restricted';
   description?: string;
+  files?: {name: string, type: string, date: string, uploader: string}[];
 }
 
 export interface YearGroup {
@@ -14,14 +15,62 @@ let mutableChannels: YearGroup[] = [
   {
     name: 'Year 1',
     channels: [
-      { name: 'general', status: 'Public' },
-      { name: 'social', status: 'Public' },
-      { name: 'young devs', status: 'Public' },
-      { name: 'projects', status: 'Private' },
-      { name: 'help', status: 'Public' },
+      { 
+        name: 'general', status: 'Public',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ] 
+      },
+      { name: 'social', status: 'Public', },
+      { name: 'young devs', status: 'Public', },
+      { name: 'projects', status: 'Private', },
+      { name: 'help', status: 'Public', },
       { name: 'random', status: 'Public' },
-      { name: 'announcements', status: 'Public' },
-      { name: 'events', status: 'Public' },
+      { 
+        name: 'announcements', status: 'Public',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ]
+      },
+      { 
+        name: 'events', status: 'Public',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ]
+      },
       { name: 'study-group', status: 'Private' },
       { name: 'resources', status: 'Public' },
       { name: 'fun', status: 'Public' },
@@ -31,16 +80,70 @@ let mutableChannels: YearGroup[] = [
   {
     name: 'Year 2',
     channels: [
-      { name: 'general', status: 'Public' },
+      { 
+        name: 'general', status: 'Public',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ] 
+      },
       { name: 'assignments', status: 'Private' },
       { name: 'solve-this', status: 'Private' },
       { name: 'social', status: 'Public' },
       { name: 'projects', status: 'Private' },
       { name: 'career', status: 'Public' },
-      { name: 'research', status: 'Restricted' },
+      {
+        name: 'research', status: 'Restricted',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ]
+      },
       { name: 'events', status: 'Public' },
       { name: 'study-group', status: 'Private' },
-      { name: 'resources', status: 'Public' },
+      { 
+        name: 'resources', status: 'Public',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file3',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ]
+      },
       { name: 'feedback', status: 'Public' },
       { name: 'tech-talks', status: 'Public' },
     ],
@@ -48,15 +151,79 @@ let mutableChannels: YearGroup[] = [
   {
     name: 'Year 3',
     channels: [
-      { name: 'general', status: 'Public' },
+      { 
+        name: 'general', status: 'Public',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ] 
+      },
       { name: 'courses-related-stuff', status: 'Private' },
       { name: 'assignment', status: 'Private' },
       { name: 'young devs', status: 'Public' },
-      { name: 'research', status: 'Restricted' },
-      { name: 'internships', status: 'Restricted' },
+      { 
+        name: 'research', status: 'Restricted',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ]
+      },
+      { 
+        name: 'internships', status: 'Restricted',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ]
+      },
       { name: 'career', status: 'Public' },
       { name: 'projects', status: 'Private' },
-      { name: 'resources', status: 'Public' },
+      { 
+        name: 'resources', status: 'Public',
+        files: [
+          {
+            name: 'file1',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          },
+          {
+            name: 'file2',
+            type: 'pdf',
+            date: '2023-01-01',
+            uploader: 'John Doe'
+          }
+        ]
+      },
       { name: 'study-group', status: 'Private' },
       { name: 'events', status: 'Public' },
       { name: 'networking', status: 'Public' },
