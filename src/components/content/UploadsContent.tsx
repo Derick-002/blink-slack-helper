@@ -145,14 +145,20 @@ export function UploadsContent() {
         </div>
 
         {/* Right Content Area */}
-        <div className="flex-1" onClick={() => {
-          if (searchTerm.trim() === '') {
-            setSelectedChannel(null);
-          }
-        }}>
+        <div className="flex-1">
           {/* Channel Info Header */}
           {selectedChannel ? (
-            <div className="mb-6">
+            <div className="mb-6 cursor-pointer hover:bg-gray-50 p-4 rounded-lg transition-colors" onClick={() => {
+              setSelectedChannel(null);
+              // Also collapse all year groups back to initial state
+              setExpandedYears(() => {
+                const collapsed: Record<string, boolean> = {};
+                channelsData.forEach(year => {
+                  collapsed[year.name] = false;
+                });
+                return collapsed;
+              });
+            }}>
               <h1 className="text-2xl font-bold text-gray-900 mb-2">
                 Files uploaded to&nbsp;
                 <span className="text-[#220282] font-medium ">
