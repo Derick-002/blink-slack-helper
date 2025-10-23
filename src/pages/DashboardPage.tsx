@@ -29,7 +29,7 @@ function DashboardPage() {
   return (
     <div className="flex">
       <Navbar />
-      <div className="flex-1 min-h-screen">
+      <div className="flex-1 min-h-screen ml-[18%] overflow-y-auto">
         {renderContent()}
       </div>
     </div>

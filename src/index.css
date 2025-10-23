@@ -63,8 +63,26 @@ html::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #150052);
 }
 
-/* Firefox support */
-.year-scroll {
+/* Notification scrollbar styling - hidden scrollbar */
+.notification-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notification-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notification-scroll::-webkit-scrollbar-thumb {
+  background: rgba(34, 2, 130, 0.3);
+  border-radius: 9999px;
+}
+
+.notification-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 2, 130, 0.5);
+}
+
+/* Firefox support for notifications */
+.notification-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #6b4bff #f4f3ff; /* thumb | track */
+  scrollbar-color: rgba(34, 2, 130, 0.3) transparent;
 }

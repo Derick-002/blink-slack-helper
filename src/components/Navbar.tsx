@@ -17,21 +17,21 @@ function Navbar() {
   ];
 
   return (
-    <div className="bg-[#220282] min-h-screen w-[18%] flex flex-col overflow-hidden">
+    <div className="bg-[#220282] h-screen w-[18%] flex flex-col fixed overflow-hidden">
       {/* Logo Section */}
-      <div className="flex items-center gap-3 px-6 pt-10 pb-6">
+      <div className="flex items-center gap-3 px-6 pt-10 pb-6 flex-shrink-0">
         <img src="/icons/logo.png" alt="logo" className="w-8 h-8" />
         <h1 className="text-white text-2xl font-bold">Blink</h1>
       </div>
 
       {/* Navigation Items */}
-      <nav className="flex-1 py-4 mt-6">
-        <ul>
+      <nav className="flex-1 py-4 mt-6 overflow-hidden">
+        <ul className="h-full overflow-hidden">
           {navigationItems.map((item) => {
             const isActive = activeSection === item.section;
 
             return (
-              <li key={item.section}>
+              <li key={item.section} className="flex-shrink-0">
                 <button
                   onClick={() => setActiveSection(item.section)}
                   className={`w-full flex items-center px-5 py-5 gap-3 text-left transition-all duration-200 ${
